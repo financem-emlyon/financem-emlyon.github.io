@@ -208,7 +208,8 @@ window.FINANCEM_STATIC = {"asso":"FINANC'EM","duration":30,"poles":[{"key":"rech
   /** Un appel à l'API ; toute panne réseau ou réponse illisible devient l'erreur NETWORK. */
   function once(fn, args) {
     var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+    // Lecture : 30 s ; réservation/annulation : 60 s (la file d'attente du serveur peut durer jusqu'à 30 s).
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, READS[fn] ? 30000 : 60000) : null;
     var opts = {
       method: 'POST',
       // Texte brut : requête « simple », sans pré-vérification CORS, acceptée par Apps Script.
@@ -326,11 +327,17 @@ if (!Element.prototype.replaceChildren) {
 
   function call(fn) {
     const args = Array.prototype.slice.call(arguments, 1);
-    return new Promise((resolve, reject) => {
+    const once = () => new Promise((resolve, reject) => {
       google.script.run
         .withSuccessHandler(resolve)
         .withFailureHandler(e => reject(parseErr(e)))[fn].apply(null, args);
     });
+    // File d'attente pleine (BUSY) : rien n'a été enregistré, on peut réessayer sans risque (2 fois).
+    const attempt = n => once().catch(err => {
+      if (err.code !== 'BUSY' || n >= 2) throw err;
+      return new Promise(r => setTimeout(r, 1500 + Math.random() * 2500)).then(() => attempt(n + 1));
+    });
+    return attempt(0);
   }
   function parseErr(e) {
     const raw = String((e && e.message) || e || '');
@@ -577,7 +584,8 @@ if (!Element.prototype.replaceChildren) {
       S.form = {};
       renderDone(res);
     }).catch(err => {
-      if (err.code === 'SLOT_TAKEN') { S.slot = null; renderPole(S.pole.key, err.message); return; }
+      // Créneau pris entre-temps, ou chevauchement avec un entretien d'un autre pôle : retour au calendrier.
+      if (err.code === 'SLOT_TAKEN' || err.code === 'OVERLAP') { S.slot = null; renderPole(S.pole.key, err.message); return; }
       alert.textContent = err.message;
       alert.hidden = false;
       submit.disabled = false;
