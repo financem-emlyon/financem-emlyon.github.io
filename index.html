@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entretiens de recrutement · FINANC'EM</title>
+<meta name="description" content="Réservez votre entretien de recrutement FINANC'EM (pôles Recherche, Événementiel, Communication) : choisissez un créneau de 30 minutes.">
+<meta property="og:title" content="Entretiens de recrutement · FINANC'EM">
+<meta property="og:description" content="Réservez votre entretien de recrutement FINANC'EM (pôles Recherche, Événementiel, Communication) : choisissez un créneau de 30 minutes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e5c4e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e5c4e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Couleurs de l'asso : modifier ces variables suffit pour changer le thème. */
+  :root {
+    --bg: #f3f5f4;
+    --surface: #ffffff;
+    --ink: #14201d;
+    --muted: #5d6b67;
+    --line: #d7dfdc;
+    --accent: #0e5c4e;
+    --accent-ink: #ffffff;
+    --accent-soft: #e1efeb;
+    --ok: #1d7a45;
+    --ok-soft: #e3f3e9;
+    --danger: #b3261e;
+    --danger-soft: #fbe9e7;
+    --display: "Instrument Sans", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1513; --surface: #17201d; --ink: #e6ecea; --muted: #94a39e; --line: #2a3632;
+      --accent: #5cc3a9; --accent-ink: #0b1311; --accent-soft: #1b322c;
+      --ok: #7fd3a0; --ok-soft: #173323; --danger: #f2a49c; --danger-soft: #3a1d1a;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .brand { font: 700 18px/1 var(--display); letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .top small { color: var(--muted); font-size: 13px; }
+
+  h1 { font: 700 clamp(26px, 6vw, 36px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+  h2 { font: 600 20px/1.25 var(--display); margin: 0; }
+  h3 { font: 600 16px/1.3 var(--display); margin: 0; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 60ch; }
+  .muted { color: var(--muted); }
+  .stack { display: grid; gap: 16px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 14px; }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta svg { width: 15px; height: 15px; flex: none; }
+
+  .poles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  @media (max-width: 760px) { .poles { grid-template-columns: 1fr; } }
+  .pole-card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 10px; align-content: start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .pole-card:hover { border-color: var(--accent); }
+  .pole-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pole-card .go { margin-top: 6px; font-weight: 600; color: var(--accent); font-size: 14px; }
+  .badge { display: inline-block; justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); }
+  .badge.off { background: var(--bg); color: var(--muted); }
+  .badge.bad { background: var(--danger-soft); color: var(--danger); }
+  .badge.good { background: var(--ok-soft); color: var(--ok); }
+
+  .back { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; display: inline-flex; gap: 6px; margin-bottom: 14px; }
+  .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .booking { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; align-items: start; }
+  @media (max-width: 760px) { .booking { grid-template-columns: 1fr; } }
+
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cal-head h3 { text-transform: capitalize; }
+  .icon-btn { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); }
+  .icon-btn:disabled { opacity: .35; cursor: default; }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+  .cal .wd { font-size: 12px; color: var(--muted); padding: 4px 0; text-transform: uppercase; letter-spacing: .04em; }
+  .day { all: unset; box-sizing: border-box; aspect-ratio: 1; min-height: 40px; max-height: 52px; display: grid; place-items: center; border-radius: 10px;
+    font: 500 15px var(--body); font-variant-numeric: tabular-nums; color: var(--muted); opacity: .5; }
+  .day.open { cursor: pointer; opacity: 1; color: var(--ink); background: var(--accent-soft); font-weight: 600; }
+  .day.open:hover { outline: 1px solid var(--accent); }
+  .day.open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .day[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+  .day.outside:not(.open) { opacity: .25; }
+  .day small { display: block; font-size: 10px; line-height: 1; font-weight: 500; }
+  .day:has(small) { align-content: center; gap: 2px; }
+
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin-top: 12px; }
+  .time { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 11px 4px; border: 1px solid var(--line);
+    border-radius: 10px; font: 500 15px var(--mono); font-variant-numeric: tabular-nums; }
+  .time:hover { border-color: var(--accent); color: var(--accent); }
+  .time:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .empty { padding: 28px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
+  .empty strong { display: block; color: var(--ink); font: 600 17px var(--display); margin-bottom: 4px; }
+
+  .recap { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14.5px; }
+  .recap dt { color: var(--muted); }
+  .recap dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  label { font-weight: 500; font-size: 14px; }
+  input, select { width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  input[aria-invalid=true] { border-color: var(--danger); }
+  .err { color: var(--danger); font-size: 13px; }
+  .note { font-size: 13px; color: var(--muted); }
+
+  .btn { font: 600 15px var(--body); border-radius: 10px; padding: 12px 18px; cursor: pointer; border: 1px solid transparent; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.small { padding: 7px 12px; font-size: 13.5px; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .alert { padding: 12px 14px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px; }
+  .alert.info { background: var(--accent-soft); color: var(--accent); }
+  .success-mark { width: 48px; height: 48px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 24px; }
+
+  .skeleton { background: linear-gradient(90deg, var(--line), var(--bg), var(--line)); background-size: 200% 100%; border-radius: 8px; min-height: 18px; }
+  @media (prefers-reduced-motion: no-preference) { .skeleton { animation: sk 1.2s linear infinite; } @keyframes sk { to { background-position: -200% 0; } } }
+
+  /* Très petits téléphones (iPhone SE 1re génération…) : plus de place pour le calendrier. */
+  @media (max-width: 360px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .card { padding: 14px; }
+    .cal { gap: 2px; }
+    .cal .wd { font-size: 10.5px; letter-spacing: 0; }
+    .times { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); }
+    .time { font-size: 14px; }
+  }
+
+  footer { margin-top: 40px; font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="brand">FINANC<span>'</span>EM</a>
+    <small>Recrutement · emlyon business school</small>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer>FINANC'EM · association étudiante de finance · emlyon business school</footer>
+</div>
+
+<script>
+
+window.FINANCEM_API = "https://script.google.com/macros/s/AKfycbwTffeDyNZ2U8AxlbUfe26DI0PmgDyNROVdSLs0IxQlEaaEq0rT-te-cvy6djyY0xd0Bw/exec";
+window.FINANCEM_STATIC = {"asso":"FINANC'EM","duration":30,"poles":[{"key":"recherche","name":"Recherche"},{"key":"evenementiel","name":"Événementiel"},{"key":"communication","name":"Communication"}]};
+/**
+ * Page candidats hébergée hors Google (GitHub Pages).
+ * Remplace google.script.run par des appels à l'API Apps Script (doPost dans Code.gs).
+ * Le reste de la page (Index.html) est strictement le même que la version Apps Script.
+ * Écrit sans syntaxe récente pour les vieux téléphones et les navigateurs intégrés (Instagram…).
+ */
+(function () {
+  'use strict';
+  var API = window.FINANCEM_API;
+  var STATIC = window.FINANCEM_STATIC;
+  var NAMES = ['getOverview', 'getPoleAvailability', 'createBooking', 'getBookingByToken', 'cancelByToken'];
+  var READS = { getOverview: 1, getPoleAvailability: 1, getBookingByToken: 1 };
+  var NETWORK = 'NETWORK|La connexion a échoué. Vérifiez votre réseau et réessayez.';
+
+  function params() {
+    var p = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { p[k] = v; }); } catch (e) { /* vieux navigateur */ }
+    return p;
+  }
+
+  // Ancien lien « ?admin=1 » : l'espace responsables reste sur Apps Script.
+  if (Object.prototype.hasOwnProperty.call(params(), 'admin')) {
+    location.replace(API + '?admin=1');
+    return;
+  }
+
+  /** Données de démarrage (les mêmes que bootData_ côté serveur). */
+  window.FINANCEM_BOOT = function () {
+    var p = params();
+    var b = JSON.parse(JSON.stringify(STATIC));
+    b.lieu = '…'; // remplacé par le lieu réel dès la première réponse du serveur
+    b.pole = b.poles.some(function (x) { return x.key === p.pole; }) ? p.pole : '';
+    b.annuler = /^[a-f0-9]{32}$/.test(p.annuler || '') ? p.annuler : '';
+    return b;
+  };
+
+  /** Un appel à l'API ; toute panne réseau ou réponse illisible devient l'erreur NETWORK. */
+  function once(fn, args) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+    var opts = {
+      method: 'POST',
+      // Texte brut : requête « simple », sans pré-vérification CORS, acceptée par Apps Script.
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: fn, args: args }),
+      credentials: 'omit', // jamais de cookie Google : pas de demande de connexion
+      cache: 'no-store',
+      redirect: 'follow'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(API, opts)
+      .then(function (r) { if (!r.ok) throw new Error(NETWORK); return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error(NETWORK); } })
+      .then(function (res) { if (timer) clearTimeout(timer); return res; },
+        function () { if (timer) clearTimeout(timer); throw new Error(NETWORK); });
+  }
+
+  /** Les lectures sont retentées une fois (réseau mobile instable) ; jamais une réservation. */
+  function call(fn, args) {
+    return once(fn, args)
+      .catch(function (e) {
+        if (!READS[fn]) throw e;
+        return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return once(fn, args); });
+      })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || NETWORK);
+        return res.result;
+      });
+  }
+
+  function runner(onOk, onErr) {
+    var r = {
+      withSuccessHandler: function (f) { return runner(f, onErr); },
+      withFailureHandler: function (f) { return runner(onOk, f); }
+    };
+    NAMES.forEach(function (name) {
+      r[name] = function () {
+        var args = Array.prototype.slice.call(arguments);
+        call(name, args).then(function (v) { if (onOk) onOk(v); }, function (e) { if (onErr) onErr(e); });
+      };
+    });
+    return r;
+  }
+
+  window.google = {
+    script: {
+      run: runner(null, null),
+      history: {
+        push: function (state, p) {
+          var q = new URLSearchParams(p || {}).toString();
+          var url = location.pathname + (q ? '?' + q : '');
+          if (url === location.pathname + location.search) return;
+          try {
+            // Accueil : on remplace l'adresse (et on retire les ?igsh=… d'Instagram) ; pôle : nouvelle page.
+            if (q) history.pushState(null, '', url); else history.replaceState(null, '', url);
+          } catch (e) { /* facultatif */ }
+        },
+        setChangeHandler: function (fn) {
+          window.addEventListener('popstate', function () { fn({ location: { parameter: params() } }); });
+        }
+      }
+    }
+  };
+})();
+
+</script>
+<script>
+const BOOT = window.FINANCEM_BOOT();
+</script>
+<script>
+// Anciens téléphones (iOS 13 et avant) : fonction manquante ajoutée.
+if (!Element.prototype.replaceChildren) {
+  Element.prototype.replaceChildren = function () {
+    while (this.firstChild) this.removeChild(this.firstChild);
+    this.append.apply(this, arguments);
+  };
+}
+(function () {
+  'use strict';
+
+  const app = document.getElementById('app');
+  const S = { pole: null, days: {}, month: null, day: null, slot: null, form: {} };
+
+  const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const SHORT_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const ICON = {
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+    next: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+
+  /* ---------- Outils ---------- */
+
+  /** Crée un élément. Les textes passent par textContent (jamais interprétés comme HTML). */
+  function h(tag, attrs) {
+    const el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(k => {
+      const v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'onclick' || k === 'onsubmit' || k === 'oninput') el[k] = v;
+      else if (k === 'html') el.innerHTML = v; // uniquement pour les icônes ci-dessus
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    for (let i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(c => {
+        if (c === null || c === undefined || c === false) return;
+        el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+      });
+    }
+    return el;
+  }
+  const icon = name => h('span', { html: ICON[name] });
+
+  function call(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(e => reject(parseErr(e)))[fn].apply(null, args);
+    });
+  }
+  function parseErr(e) {
+    const raw = String((e && e.message) || e || '');
+    const m = raw.match(/([A-Z_]+)\|([\s\S]*)$/);
+    if (m) return { code: m[1], message: m[2] };
+    if (/network|connexion|connection|offline/i.test(raw) || navigator.onLine === false) {
+      return { code: 'NETWORK', message: 'La connexion a échoué. Vérifiez votre réseau et réessayez.' };
+    }
+    return { code: 'ERROR', message: 'Le service ne répond pas pour le moment. Réessayez dans un instant.' };
+  }
+  /** Message d'erreur avec un bouton « Réessayer ». */
+  function errorBox(message, retry) {
+    return h('div', { class: 'alert', role: 'alert', style: 'margin-top:20px;display:grid;gap:10px;justify-items:start' },
+      message, retry ? h('button', { class: 'btn ghost small', type: 'button', onclick: retry }, 'Réessayer') : null);
+  }
+
+  // Les dates arrivent du serveur en 'AAAA-MM-JJ' (heure de Paris) : calculs en UTC pour ne jamais
+  // dépendre du fuseau du téléphone du candidat.
+  function parts(iso) { const p = iso.split('-').map(Number); return { y: p[0], m: p[1], d: p[2] }; }
+  function weekday(iso) { const p = parts(iso); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+  function longDate(iso) { const p = parts(iso); return DAYS[weekday(iso)] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const pad = n => String(n).padStart(2, '0');
+  const poleOf = key => BOOT.poles.find(p => p.key === key) || null;
+  const endOf = start => { const t = start.split(':').map(Number), m = t[0] * 60 + t[1] + BOOT.duration; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+
+  function setUrl(params) {
+    try { if (window.google && google.script && google.script.history) google.script.history.push(null, params); } catch (e) { /* facultatif */ }
+  }
+
+  function show(nodes) {
+    app.replaceChildren.apply(app, [].concat(nodes).filter(n => n !== null && n !== undefined && n !== false));
+    window.scrollTo(0, 0);
+  }
+
+  function metaLine(lieu) {
+    return h('div', { class: 'meta' },
+      h('span', {}, icon('clock'), BOOT.duration + ' min'),
+      h('span', { 'data-lieu': '' }, icon('pin'), lieu || BOOT.lieu));
+  }
+
+  function recap(rows) {
+    const dl = h('dl', { class: 'recap' });
+    rows.forEach(r => { if (r[1]) dl.append(h('dt', {}, r[0]), h('dd', {}, r[1])); });
+    return dl;
+  }
+
+  /* ---------- Accueil ---------- */
+
+  function renderHome() {
+    setUrl({});
+    const cards = BOOT.poles.map(p => h('button', { class: 'pole-card', type: 'button', 'data-pole': p.key, onclick: () => renderPole(p.key) },
+      h('span', { class: 'badge off', 'data-badge': p.key }, '…'),
+      h('h2', {}, 'Entretien ' + p.name),
+      h('p', { class: 'muted' }, 'Entretien de recrutement pour le pôle ' + p.name + ' de ' + BOOT.asso + '.'),
+      metaLine(),
+      h('span', { class: 'go' }, 'Choisir un créneau →')));
+    show([
+      h('h1', {}, 'Entretiens de recrutement — ' + BOOT.asso),
+      h('p', { class: 'lead' }, 'Choisissez votre pôle, puis réservez un créneau d’entretien de ' + BOOT.duration + ' minutes. Toutes les heures sont à l’heure de Paris.'),
+      h('div', { class: 'poles' }, cards)
+    ]);
+    call('getOverview').then(o => {
+      o.poles.forEach(p => {
+        const b = app.querySelector('[data-badge="' + p.key + '"]');
+        if (!b) return;
+        b.textContent = p.openDays ? p.openDays + (p.openDays > 1 ? ' jours disponibles' : ' jour disponible') : 'Aucun créneau pour le moment';
+        b.className = 'badge' + (p.openDays ? '' : ' off');
+      });
+      app.querySelectorAll('[data-lieu]').forEach(el => { el.lastChild.textContent = o.lieu; });
+    }).catch(() => app.querySelectorAll('[data-badge]').forEach(b => b.remove()));
+  }
+
+  /* ---------- Page d'un pôle ---------- */
+
+  function renderPole(key, notice) {
+    const pole = poleOf(key);
+    if (!pole) return renderHome();
+    if (!S.pole || S.pole.key !== key) { S.day = null; S.month = null; }
+    S.pole = pole;
+    setUrl({ pole: key });
+    const body = h('div', { class: 'booking' },
+      h('div', { class: 'card' }, h('div', { class: 'skeleton', style: 'height:280px' })),
+      h('div', { class: 'card' }, h('div', { class: 'skeleton', style: 'height:120px' })));
+    show([
+      h('button', { class: 'back', type: 'button', onclick: renderHome }, '← Tous les entretiens'),
+      h('h1', {}, 'Entretien ' + pole.name),
+      h('p', { class: 'muted', style: 'margin-bottom:8px' }, 'Entretien de recrutement pour le pôle ' + pole.name + ' de ' + BOOT.asso + '.'),
+      metaLine(),
+      notice ? h('div', { class: 'alert', role: 'alert', style: 'margin-top:16px' }, notice) : null,
+      body
+    ]);
+    call('getPoleAvailability', key).then(res => {
+      if (!S.pole || S.pole.key !== key) return;
+      S.days = res.days;
+      BOOT.lieu = res.lieu;
+      app.querySelectorAll('[data-lieu]').forEach(el => { el.lastChild.textContent = res.lieu; });
+      const dates = Object.keys(S.days).sort();
+      if (!dates.length) {
+        body.replaceWith(h('div', { class: 'empty', style: 'margin-top:20px' },
+          h('strong', {}, 'Aucun créneau disponible pour le moment'),
+          'Revenez un peu plus tard : de nouvelles disponibilités seront ajoutées.'));
+        return;
+      }
+      if (S.day && !S.days[S.day]) S.day = null;
+      if (!S.month) S.month = (S.day || dates[0]).slice(0, 7);
+      const calCard = h('div', { class: 'card', id: 'calCard' });
+      const timesCard = h('div', { class: 'card', id: 'timesCard' });
+      body.replaceChildren(calCard, timesCard);
+      drawCalendar();
+      drawTimes();
+    }).catch(err => {
+      body.replaceWith(errorBox(err.message, () => renderPole(key)));
+    });
+  }
+
+  function drawCalendar() {
+    const card = document.getElementById('calCard');
+    if (!card) return;
+    const dates = Object.keys(S.days).sort();
+    const firstMonth = dates[0].slice(0, 7), lastMonth = dates[dates.length - 1].slice(0, 7);
+    const y = +S.month.slice(0, 4), m = +S.month.slice(5, 7);
+    const shift = delta => { const d = new Date(Date.UTC(y, m - 1 + delta, 1)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1); };
+    const grid = h('div', { class: 'cal', role: 'grid' });
+    ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].forEach(w => grid.append(h('div', { class: 'wd', 'aria-hidden': 'true' }, w)));
+    // Semaines complètes du lundi au dimanche : les jours du mois voisin sont affichés aussi
+    // (ex. le 1er et le 2 décembre dans la semaine du lundi 30 novembre).
+    const offset = (weekday(S.month + '-01') + 6) % 7;
+    const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const cells = Math.ceil((offset + count) / 7) * 7;
+    for (let i = 0; i < cells; i++) {
+      const dt = new Date(Date.UTC(y, m - 1, 1 - offset + i));
+      const iso = dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+      const open = !!S.days[iso];
+      const outside = iso.slice(0, 7) !== S.month;
+      grid.append(h('button', {
+        type: 'button', class: 'day' + (open ? ' open' : '') + (outside ? ' outside' : ''), disabled: !open,
+        'aria-pressed': open ? String(S.day === iso) : null,
+        'aria-label': cap(longDate(iso)) + (open ? ', ' + S.days[iso].length + ' créneaux disponibles' : ', indisponible'),
+        onclick: open ? () => { S.day = iso; drawCalendar(); drawTimes(true); } : null
+      }, String(dt.getUTCDate()), outside && dt.getUTCDate() === 1 ? h('small', {}, SHORT_MONTHS[dt.getUTCMonth()]) : null));
+    }
+    card.replaceChildren(
+      h('div', { class: 'cal-head' },
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mois précédent', disabled: S.month <= firstMonth, html: ICON.prev,
+          onclick: () => { S.month = shift(-1); drawCalendar(); } }),
+        h('h3', {}, MONTHS[m - 1] + ' ' + y),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Mois suivant', disabled: S.month >= lastMonth, html: ICON.next,
+          onclick: () => { S.month = shift(1); drawCalendar(); } })),
+      grid);
+  }
+
+  function drawTimes(scroll) {
+    const card = document.getElementById('timesCard');
+    if (!card) return;
+    if (!S.day) {
+      card.replaceChildren(h('h3', {}, 'Horaires'), h('p', { class: 'muted', style: 'margin-top:6px' }, 'Choisissez un jour en surbrillance dans le calendrier.'));
+      return;
+    }
+    const starts = S.days[S.day];
+    card.replaceChildren(
+      h('h3', {}, cap(longDate(S.day))),
+      h('p', { class: 'muted', style: 'margin-top:4px;font-size:13.5px' }, starts.length + (starts.length > 1 ? ' créneaux libres' : ' créneau libre') + ' de ' + BOOT.duration + ' min · heure de Paris'),
+      h('div', { class: 'times' }, starts.map(t => h('button', {
+        type: 'button', class: 'time', 'aria-label': 'Réserver de ' + t + ' à ' + endOf(t), onclick: () => { S.slot = { date: S.day, start: t }; renderForm(); }
+      }, t + ' – ' + endOf(t)))));
+    if (scroll && window.matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Formulaire ---------- */
+
+  function normalizePhone(raw) {
+    let s = String(raw || '').replace(/[\s.\-()\/]/g, '');
+    if (s.indexOf('00') === 0) s = '+' + s.slice(2);
+    let m;
+    if ((m = s.match(/^0([1-9]\d{8})$/)) || (m = s.match(/^\+330?([1-9]\d{8})$/))) {
+      const n = m[1];
+      return '+33 ' + n[0] + ' ' + n.slice(1, 3) + ' ' + n.slice(3, 5) + ' ' + n.slice(5, 7) + ' ' + n.slice(7, 9);
+    }
+    if (/^\+[1-9]\d{7,14}$/.test(s) && s.indexOf('+33') !== 0) return s;
+    return null;
+  }
+
+  function renderForm(errorMsg) {
+    const pole = S.pole, slot = S.slot;
+    const f = S.form;
+    const field = (id, label, type, extra) => h('div', { class: 'field' },
+      h('label', { for: id }, label),
+      h('input', Object.assign({ id: id, name: id, type: type, required: true, value: f[id] || '' }, extra)),
+      h('span', { class: 'err', id: id + '-err', hidden: true }));
+    const alert = h('div', { class: 'alert', role: 'alert', hidden: !errorMsg }, errorMsg || '');
+    const submit = h('button', { class: 'btn primary', type: 'submit' }, 'Confirmer l’entretien');
+    const form = h('form', { class: 'card stack', novalidate: true, onsubmit: e => { e.preventDefault(); submitForm(form, alert, submit); } },
+      h('h2', {}, 'Vos informations'),
+      h('div', { class: 'grid2' },
+        field('prenom', 'Prénom', 'text', { autocomplete: 'given-name', maxlength: '80' }),
+        field('nom', 'Nom', 'text', { autocomplete: 'family-name', maxlength: '80' })),
+      h('div', { class: 'grid2' },
+        field('email', 'E-mail', 'email', { autocomplete: 'email', inputmode: 'email', placeholder: 'prenom.nom@exemple.fr' }),
+        field('telephone', 'Téléphone', 'tel', { autocomplete: 'tel', inputmode: 'tel', placeholder: '06 12 34 56 78' })),
+      h('p', { class: 'note' }, 'Vos données servent uniquement à organiser votre entretien et seront supprimées à la fin du recrutement.'),
+      alert,
+      h('div', { class: 'actions' }, submit));
+    show([
+      h('button', { class: 'back', type: 'button', onclick: () => renderPole(pole.key) }, '← Changer d’horaire'),
+      h('h1', {}, 'Confirmer votre créneau'),
+      h('div', { class: 'stack', style: 'margin-top:16px' },
+        h('div', { class: 'card' }, recap([
+          ['Entretien', 'Pôle ' + pole.name],
+          ['Date', cap(longDate(slot.date))],
+          ['Heure', slot.start + ' – ' + endOf(slot.start) + ' (heure de Paris)'],
+          ['Durée', BOOT.duration + ' min'],
+          ['Lieu', BOOT.lieu]
+        ])),
+        form)
+    ]);
+    form.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { S.form[i.id] = i.value; i.removeAttribute('aria-invalid'); document.getElementById(i.id + '-err').hidden = true; }));
+  }
+
+  function submitForm(form, alert, submit) {
+    const v = id => form.querySelector('#' + id).value.trim();
+    const errors = {};
+    if (!v('prenom')) errors.prenom = 'Indiquez votre prénom.';
+    if (!v('nom')) errors.nom = 'Indiquez votre nom.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) errors.email = 'Adresse e-mail invalide.';
+    if (!normalizePhone(v('telephone'))) errors.telephone = 'Numéro invalide. Exemple : 06 12 34 56 78 ou +33 6 12 34 56 78.';
+    ['prenom', 'nom', 'email', 'telephone'].forEach(id => {
+      const input = form.querySelector('#' + id), err = form.querySelector('#' + id + '-err');
+      input.setAttribute('aria-invalid', String(!!errors[id]));
+      input.setAttribute('aria-describedby', id + '-err');
+      err.textContent = errors[id] || '';
+      err.hidden = !errors[id];
+    });
+    const first = Object.keys(errors)[0];
+    if (first) { form.querySelector('#' + first).focus(); return; }
+
+    alert.hidden = true;
+    submit.disabled = true;
+    submit.textContent = 'Réservation…';
+    call('createBooking', {
+      pole: S.pole.key, date: S.slot.date, start: S.slot.start,
+      prenom: v('prenom'), nom: v('nom'), email: v('email'), telephone: v('telephone')
+    }).then(res => {
+      S.form = {};
+      renderDone(res);
+    }).catch(err => {
+      if (err.code === 'SLOT_TAKEN') { S.slot = null; renderPole(S.pole.key, err.message); return; }
+      alert.textContent = err.message;
+      alert.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Confirmer l’entretien';
+    });
+  }
+
+  /* ---------- Confirmation ---------- */
+
+  function renderDone(res) {
+    const b = res.booking;
+    show([
+      h('div', { class: 'card stack' },
+        h('div', { class: 'success-mark', 'aria-hidden': 'true' }, '✓'),
+        h('h1', {}, 'Entretien confirmé'),
+        recap([
+          ['Pôle', b.pole],
+          ['Date', cap(b.dateLong)],
+          ['Heure', b.start + ' – ' + b.end + ' (heure de Paris)'],
+          ['Durée', b.duration + ' min'],
+          ['Lieu', b.lieu]
+        ]),
+        h('p', { class: 'muted' }, res.emailSent
+          ? 'Un e-mail de confirmation a été envoyé à ' + b.email + '. Il contient un lien pour annuler si besoin.'
+          : 'Notez bien ces informations.'),
+        h('div', { class: 'actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: renderHome }, 'Retour à l’accueil')))
+    ]);
+  }
+
+  /* ---------- Annulation par le candidat ---------- */
+
+  function renderCancel(token) {
+    show(h('div', { class: 'card' }, h('div', { class: 'skeleton', style: 'height:140px' })));
+    call('getBookingByToken', token).then(b => {
+      if (!b) return show(h('div', { class: 'empty' }, h('strong', {}, 'Lien invalide'), 'Cette réservation est introuvable.', h('p', { style: 'margin-top:14px' }, homeBtn())));
+      const rows = recap([['Pôle', b.pole], ['Date', cap(b.dateLong)], ['Heure', b.start + ' – ' + b.end], ['Lieu', b.lieu]]);
+      if (b.status === 'Annulée') return show(h('div', { class: 'card stack' }, h('h1', {}, 'Entretien déjà annulé'), rows, h('div', { class: 'actions' }, rebookBtn(b.poleKey))));
+      if (!b.upcoming) return show(h('div', { class: 'card stack' }, h('h1', {}, 'Entretien passé'), rows, h('p', { class: 'muted' }, 'Cet entretien ne peut plus être annulé.')));
+      const area = h('div', { class: 'actions' });
+      const alert = h('div', { class: 'alert', role: 'alert', hidden: true });
+      const ask = () => area.replaceChildren(
+        h('p', { style: 'width:100%' }, 'Confirmer l’annulation ? Le créneau sera libéré pour un autre candidat.'),
+        h('button', { class: 'btn danger', type: 'button', onclick: confirm }, 'Oui, annuler'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: idle }, 'Non, garder mon entretien'));
+      const idle = () => area.replaceChildren(h('button', { class: 'btn danger', type: 'button', onclick: ask }, 'Annuler mon entretien'));
+      const confirm = () => {
+        area.replaceChildren(h('p', { class: 'muted' }, 'Annulation…'));
+        call('cancelByToken', token).then(() => show(h('div', { class: 'card stack' },
+          h('h1', {}, 'Entretien annulé'), h('p', { class: 'muted' }, 'Le créneau est de nouveau libre. Vous pouvez en choisir un autre.'),
+          h('div', { class: 'actions' }, rebookBtn(b.poleKey)))))
+          .catch(err => { alert.textContent = err.message; alert.hidden = false; idle(); });
+      };
+      idle();
+      show(h('div', { class: 'card stack' }, h('h1', {}, 'Votre entretien'), h('p', { class: 'muted' }, 'Bonjour ' + b.prenom + ', voici votre réservation.'), rows, alert, area));
+    }).catch(err => show(errorBox(err.message, () => renderCancel(token))));
+  }
+  const homeBtn = () => h('button', { class: 'btn ghost', type: 'button', onclick: renderHome }, 'Voir les entretiens');
+  const rebookBtn = key => h('button', { class: 'btn primary', type: 'button', onclick: () => renderPole(key) }, 'Choisir un nouveau créneau');
+
+  /* ---------- Démarrage ---------- */
+
+  document.getElementById('brand').addEventListener('click', e => { e.preventDefault(); renderHome(); });
+  try {
+    if (window.google && google.script && google.script.history) {
+      google.script.history.setChangeHandler(e => {
+        const p = (e.location && e.location.parameter) || {};
+        if (p.pole && poleOf(p.pole)) renderPole(p.pole); else renderHome();
+      });
+    }
+  } catch (e) { /* facultatif */ }
+
+  if (BOOT.annuler) renderCancel(BOOT.annuler);
+  else if (BOOT.pole) renderPole(BOOT.pole);
+  else renderHome();
+})();
+</script>
+</body>
+</html>
